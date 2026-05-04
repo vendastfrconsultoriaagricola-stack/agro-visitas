@@ -239,13 +239,13 @@ textarea.finput{min-height:80px;resize:none;}
     </div>
     <div class="q-label">Acesso rápido</div>
     <div class="q-pills">
-      <div class="pill adm" onclick="qLogin('wilson','admin123')">👤 Admin</div>
-      <div class="pill" onclick="qLogin('tales','agro123')">Tales</div>
-      <div class="pill" onclick="qLogin('victor','agro123')">Victor</div>
-      <div class="pill" onclick="qLogin('iago','agro123')">Iago</div>
-      <div class="pill" onclick="qLogin('wesley','agro123')">Wesley</div>
-      <div class="pill" onclick="qLogin('jhemerson','agro123')">Jhemerson</div>
-      <div class="pill" onclick="qLogin('luiz','agro123')">Luiz</div>
+      <div class="pill adm" onclick="fillUser('wilson')">👤 Wilson</div>
+      <div class="pill" onclick="fillUser('tales')">Tales</div>
+      <div class="pill" onclick="fillUser('victor')">Victor</div>
+      <div class="pill" onclick="fillUser('iago')">Iago</div>
+      <div class="pill" onclick="fillUser('wesley')">Wesley</div>
+      <div class="pill" onclick="fillUser('jhemerson')">Jhemerson</div>
+      <div class="pill" onclick="fillUser('luiz')">Luiz</div>
     </div>
     <label class="f-label">Usuário</label>
     <input class="f-input" id="lu" type="text" placeholder="seu usuário" autocapitalize="none" autocomplete="username">
@@ -494,7 +494,7 @@ textarea.finput{min-height:80px;resize:none;}
 <script>
 // ══════ USERS ══════
 const USERS={
-  admin:{pass:'admin123',role:'admin',name:'Wilson Miranda',      color:'#1a3a5c'},
+  wilson:{pass:'admin123',role:'admin',name:'Wilson Miranda',color:'#1a3a5c'},
   tales: {pass:'agro123', role:'agro', name:'Tales Rocha', color:'#2d6a1f'},
   victor:{pass:'agro123', role:'agro', name:'Victor Amorim',   color:'#7b3f1a'},
   iago:{pass:'agro123',role:'agro', name:'Iago Costa',color:'#c47d0e'},
@@ -560,6 +560,11 @@ function showSyncBar(el,type,msg){
 }
 
 // ══════ AUTH ══════
+function fillUser(u){
+  document.getElementById('lu').value=u;
+  document.getElementById('lp').value='';
+  document.getElementById('lp').focus();
+}
 function qLogin(u,p){document.getElementById('lu').value=u;document.getElementById('lp').value=p;doLogin();}
 function doLogin(){
   const u=document.getElementById('lu').value.trim().toLowerCase();
